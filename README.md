@@ -1,8 +1,8 @@
 # Screen Reader for Windows
 
-Highlight a passage, press **Ctrl+Alt+R**, and listen. Press the same shortcut to stop. A small player shows what’s happening and lets you pause or resume without opening a tray menu.
+Highlight a passage and press **Ctrl+Alt+R** to listen. To dictate, place the cursor in a text field and press **Ctrl+Alt+D**. Press the same shortcut again to stop. You can set up reading and dictation independently.
 
-**[Download the Windows x64 installer](https://github.com/dansasser/screen-reader/releases/download/v0.5.0/ScreenReader-0.5.0-windows-x64.Setup.exe)**  ·  [Portable ZIP](https://github.com/dansasser/screen-reader/releases/download/v0.5.0/ScreenReader-0.5.0-windows-x64.zip)  ·  [Checksums and release notes](https://github.com/dansasser/screen-reader/releases/tag/v0.5.0)
+**[Download the Windows x64 installer](https://github.com/dansasser/screen-reader/releases/download/v0.6.0/ScreenReader-0.6.0-windows-x64.Setup.exe)**  ·  [Portable ZIP](https://github.com/dansasser/screen-reader/releases/download/v0.6.0/ScreenReader-0.6.0-windows-x64.zip)  ·  [Checksums and release notes](https://github.com/dansasser/screen-reader/releases/tag/v0.6.0)
 
 Screen Reader reads selected text in applications that expose it to Windows UI Automation. For full desktop navigation, use a screen reader such as Windows Narrator. For speech in this app, **bring your own compatible speech service**. The app includes no model, provider account, API key or bundled voice.
 
@@ -12,14 +12,14 @@ Use a 64-bit Windows PC with Windows PowerShell, an audio output device and acce
 
 | Download | How to use it |
 | --- | --- |
-| `ScreenReader-0.5.0-windows-x64.Setup.exe` | Run Setup for your Windows account. Open **Screen Reader** from Start. |
-| `ScreenReader-0.5.0-windows-x64.zip` | Extract all files to a local folder. Run `screen-reader.exe` there. Use `Install.cmd` only if you want a Start shortcut and an installed copy. |
+| `ScreenReader-0.6.0-windows-x64.Setup.exe` | Run Setup for your Windows account. Open **Screen Reader** from Start. |
+| `ScreenReader-0.6.0-windows-x64.zip` | Extract all files to a local folder. Run `screen-reader.exe` there. Use `Install.cmd` only if you want a Start shortcut and an installed copy. |
 
 The Windows executables are unsigned. Check the release page and compare the SHA-256 digest of your download with the matching `.sha256` file. In PowerShell, open the folder that contains your download and run the command for your file.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\ScreenReader-0.5.0-windows-x64.Setup.exe
-Get-FileHash -Algorithm SHA256 -LiteralPath .\ScreenReader-0.5.0-windows-x64.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\ScreenReader-0.6.0-windows-x64.Setup.exe
+Get-FileHash -Algorithm SHA256 -LiteralPath .\ScreenReader-0.6.0-windows-x64.zip
 ```
 
 GitHub’s automatic source archives contain this documentation. Use the named release assets above for the application.
@@ -34,6 +34,18 @@ GitHub’s automatic source archives contain this documentation. Use the named r
 For example, if you already have OpenAI API access, choose **OpenAI-compatible · PCM** and use `https://api.openai.com/v1`, `gpt-4o-mini-tts` and `alloy` with your own key. See the [provider’s speech guide](https://developers.openai.com/api/docs/guides/text-to-speech). Service usage may cost money.
 
 See [Voice configuration](doc/voice-configuration.md) for local servers, streaming requirements, key storage and connection errors.
+
+## Dictate into a text field
+
+1. Open **Settings → Dictation**. Enter the transcription server URL through `/v1`, model, and optional API key and language. Choose **Test engine** to send one second of silence. After the test passes, choose **Save**.
+2. Put the cursor where you want the text. Press **Ctrl+Alt+D**, release the keys and wait for the start tone. Speak naturally. Pause briefly after each phrase. You can keep talking while the earlier phrases arrive.
+3. Press **Ctrl+Alt+D** again to stop the microphone. Wait for the last phrase before moving the cursor. Completed phrases appear in order without revisions.
+
+Change the shortcut in **Settings → Dictation**. With **Hold to talk**, hold the shortcut while speaking and release it to finish. Typing waits for held modifiers to clear. With **Review before typing**, stop speaking and end the recording to open an editable transcript. Choose **✓ Type** or press **Enter** to return to the original field and type. Use **Shift+Enter** for a new line or **Escape** to discard.
+
+For a browser or desktop chat editor, click inside the message box so the caret appears. Keep that field focused until typing finishes. Choose **Review before typing** to check a message before it goes into the editor.
+
+If you hear **No text field**, dictation stopped typing and copied the remaining text to the clipboard. Check the destination before pasting. An administrator window requires Screen Reader to run as administrator too. See the [dictation setup and privacy guide](doc/voice-configuration.md#dictation).
 
 ## Read and control playback
 
@@ -52,7 +64,8 @@ The reader splits long selections into parts and prepares the next part during p
 ## Privacy and limitations
 
 - The reader starts with speech off. Use a provider you trust. It receives test phrases and text submitted for reading. Check the provider’s data handling before reading sensitive material.
-- The app leaves your clipboard alone. It declines protected fields, multiple selections, missing password information, and apps that cannot expose the selection safely. The maximum selection is 32,768 UTF-16 units.
+- Reading leaves your clipboard alone. It declines protected fields, multiple selections, missing password information, and apps that cannot expose the selection safely. The maximum selection is 32,768 UTF-16 units.
+- Dictation captures microphone audio only while listening. It keeps audio in memory and sends each phrase to your tested server. Review happens after transcription. Clipboard fallback replaces the current clipboard and may appear in Windows clipboard history or sync. Avoid dictating sensitive information.
 - A shortcut conflict, a service error or an unsupported selection is reported in the player. If selection fails, try a short paragraph in a different text editor. If the player shows **Shortcut in use**, select another binding.
 - Both packages use the same per-user preferences. Portable mode still saves settings on the PC. The app does not save selected text or generated audio to those files.
 
@@ -66,7 +79,7 @@ Run a newer official Setup over the installed copy. Finish or stop playback firs
 
 If setup is interrupted, rerun the same trusted Setup to recover. If the reader is busy, exit it and retry. Exit before running `Uninstall.cmd` from `%LOCALAPPDATA%\Programs\Screen Reader`. For a portable copy, remove the extracted folder after exit. To downgrade, uninstall first, then run an earlier trusted Setup.
 
-Removing the app leaves preferences and local update files in `%LOCALAPPDATA%\ScreenReader`. Delete `voice.json` there to remove the saved voice and encrypted key. Delete `settings.json` to reset the shortcut and playback preferences.
+Removing the app leaves preferences and local update files in `%LOCALAPPDATA%\ScreenReader`. Delete `voice.json` there to remove the saved voice and encrypted key. Delete `settings.json` to reset the reading shortcut and playback preferences. Delete `dictation.json` to remove dictation settings and the encrypted transcription key.
 
 ## Support
 
