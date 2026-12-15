@@ -2,9 +2,13 @@
 
 Highlight a passage and press **Ctrl+Alt+R** to listen. To dictate, place the cursor in a text field and press **Ctrl+Alt+D**. Press the same shortcut again to stop. You can set up reading and dictation independently.
 
-**[Download the Windows x64 installer](https://github.com/dansasser/screen-reader/releases/download/v0.6.0/ScreenReader-0.6.0-windows-x64.Setup.exe)**  ·  [Portable ZIP](https://github.com/dansasser/screen-reader/releases/download/v0.6.0/ScreenReader-0.6.0-windows-x64.zip)  ·  [Checksums and release notes](https://github.com/dansasser/screen-reader/releases/tag/v0.6.0)
+**[Download the Windows x64 installer](https://github.com/dansasser/screen-reader/releases/download/v0.6.1/ScreenReader-0.6.1-windows-x64.Setup.exe)**  ·  [Portable ZIP](https://github.com/dansasser/screen-reader/releases/download/v0.6.1/ScreenReader-0.6.1-windows-x64.zip)  ·  [Checksums and release notes](https://github.com/dansasser/screen-reader/releases/tag/v0.6.1)
 
 Screen Reader reads selected text in applications that expose it to Windows UI Automation. For full desktop navigation, use a screen reader such as Windows Narrator. For speech in this app, **bring your own compatible speech service**. The app includes no model, provider account, API key or bundled voice.
+
+## What changed in 0.6.1
+
+Setup and **Check for Updates** now recognize this release as newer than every 0.6.0 test build. If you used an early build, upgrade to get the published fixes for stray words during silence and dictation in the Orca chat box. Your settings and saved keys stay in place. If you already use the public 0.6.0 release, the features are unchanged.
 
 ## Install
 
@@ -12,14 +16,14 @@ Use a 64-bit Windows PC with Windows PowerShell, an audio output device and acce
 
 | Download | How to use it |
 | --- | --- |
-| `ScreenReader-0.6.0-windows-x64.Setup.exe` | Run Setup for your Windows account. Open **Screen Reader** from Start. |
-| `ScreenReader-0.6.0-windows-x64.zip` | Extract all files to a local folder. Run `screen-reader.exe` there. Use `Install.cmd` only if you want a Start shortcut and an installed copy. |
+| `ScreenReader-0.6.1-windows-x64.Setup.exe` | Run Setup for your Windows account. Open **Screen Reader** from Start. |
+| `ScreenReader-0.6.1-windows-x64.zip` | Extract all files to a local folder. Run `screen-reader.exe` there. Use `Install.cmd` only if you want a Start shortcut and an installed copy. |
 
 The Windows executables are unsigned. Check the release page and compare the SHA-256 digest of your download with the matching `.sha256` file. In PowerShell, open the folder that contains your download and run the command for your file.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\ScreenReader-0.6.0-windows-x64.Setup.exe
-Get-FileHash -Algorithm SHA256 -LiteralPath .\ScreenReader-0.6.0-windows-x64.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\ScreenReader-0.6.1-windows-x64.Setup.exe
+Get-FileHash -Algorithm SHA256 -LiteralPath .\ScreenReader-0.6.1-windows-x64.zip
 ```
 
 GitHub’s automatic source archives contain this documentation. Use the named release assets above for the application.
