@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.7.1
+
+Choose System, Light or Dark under **Settings → Appearance → Theme**. Every open window and Windows 11 title bar updates immediately. The app remembers your choice. System follows Windows, and high contrast always takes priority.
+
 ## 0.7.0
 
 - Screen Reader is now **Gorombo Desktop Assist**. Open it from Start or look for the blue waveform in the notification area.

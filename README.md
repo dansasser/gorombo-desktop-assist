@@ -10,7 +10,7 @@
 
 All you need is a compatible speech service. Enter its address, model and API key if needed. For reading, choose a voice too. Use either feature on its own or connect different services for each.
 
-[Download Setup for Windows x64](https://github.com/dansasser/gorombo-desktop-assist/releases/download/v0.7.0/GoromboDesktopAssist-0.7.0-windows-x64.Setup.exe) · [Portable ZIP](https://github.com/dansasser/gorombo-desktop-assist/releases/download/v0.7.0/GoromboDesktopAssist-0.7.0-windows-x64.zip) · [Release notes](CHANGELOG.md)
+[Download Setup for Windows x64](https://github.com/dansasser/gorombo-desktop-assist/releases/download/v0.7.1/GoromboDesktopAssist-0.7.1-windows-x64.Setup.exe) · [Portable ZIP](https://github.com/dansasser/gorombo-desktop-assist/releases/download/v0.7.1/GoromboDesktopAssist-0.7.1-windows-x64.zip) · [Release notes](CHANGELOG.md)
 
 <p align="center">
   <picture>
@@ -23,9 +23,13 @@ All you need is a compatible speech service. Enter its address, model and API ke
 
 - **Read a selection aloud.** Select text in an app and press **Ctrl+Alt+R**. Pause, resume or stop from the player.
 - **Dictate into a text field.** Press **Ctrl+Alt+D** and speak. Insert phrases as you go or review and edit the transcript first.
-- **Choose how you work.** Change shortcuts, hold a key to talk or run a speech server on your PC. The app follows Windows color and contrast settings.
+- **Choose how you work.** Change shortcuts, hold a key to talk or run a speech server on your PC. Choose a light or dark theme or follow Windows.
 
 Reading and dictation are the first two features. More desktop tools are planned. Reading works in apps that expose selected text to Windows UI Automation. For full desktop navigation, use Windows Narrator or another screen reader.
+
+## Appearance
+
+In **Settings**, open [**Theme** under **Appearance**](doc/screenshots/appearance.png) and choose **System**, **Light** or **Dark**. System follows Windows and is the default on first use and after upgrading from 0.7.0 or earlier. Changes apply immediately to every window. Windows high contrast takes priority.
 
 ## Screenshots
 
@@ -43,7 +47,7 @@ Choose a service that supports text to speech for reading or speech to text for 
 
 ## Download and install
 
-1. Choose [Setup or the portable ZIP](https://github.com/dansasser/gorombo-desktop-assist/releases/tag/v0.7.0). The Windows executables are unsigned. Compare your download’s SHA-256 with the matching `.sha256` file. In PowerShell, run `Get-FileHash .\GoromboDesktopAssist-0.7.0-windows-x64.Setup.exe` or substitute the ZIP filename.
+1. Choose [Setup or the portable ZIP](https://github.com/dansasser/gorombo-desktop-assist/releases/tag/v0.7.1). The Windows executables are unsigned. Compare your download’s SHA-256 with the matching `.sha256` file. In PowerShell, run `Get-FileHash .\GoromboDesktopAssist-0.7.1-windows-x64.Setup.exe` or substitute the ZIP filename.
 2. Run Setup for your account and open **Gorombo Desktop Assist** from Start. For portable use, extract the entire ZIP and run `GoromboDesktopAssist.exe`.
 3. Right-click the blue waveform in the notification area and choose **Show player** to reopen the window. **Close** hides it. **Exit** quits the app.
 
@@ -96,9 +100,9 @@ Reading leaves the clipboard alone. If dictation loses the target field, untyped
 
 ## Updates
 
-Run the newer Setup over your installed copy. It keeps your settings, shortcuts and saved keys. In 0.7.0, **Settings → Check for Updates → GitHub** checks the latest signed release index. **Folder** checks downloaded files. Choose **Update** and confirm in Setup. For portable use, exit and extract a fresh ZIP.
+Run the newer Setup over your installed copy. It keeps your settings, shortcuts and saved keys. From 0.7.0 onward, **Settings → Check for Updates → GitHub** checks the latest signed release index. **Folder** checks downloaded files. Choose **Update** and confirm in Setup. For portable use, exit and extract a fresh ZIP.
 
-Coming from Screen Reader 0.5 or 0.6? Run the new Setup directly. The old update dialog checks local folders only. To use it, download `ScreenReader-windows-x64.json` and `ScreenReader-0.7.0-windows-x64.Setup.exe` together from the [release](https://github.com/dansasser/gorombo-desktop-assist/releases/tag/v0.7.0), then choose their folder.
+Coming from Screen Reader 0.5 or 0.6? Run the new Setup directly. The old update dialog checks local folders only. To use it, download `ScreenReader-windows-x64.json` and `ScreenReader-0.7.1-windows-x64.Setup.exe` together from the [release](https://github.com/dansasser/gorombo-desktop-assist/releases/tag/v0.7.1), then choose their folder.
 
 ## Support
 
