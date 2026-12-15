@@ -1,92 +1,109 @@
-# Screen Reader for Windows
+# Gorombo Desktop Assist
 
-Highlight a passage and press **Ctrl+Alt+R** to listen. To dictate, place the cursor in a text field and press **Ctrl+Alt+D**. Press the same shortcut again to stop. You can set up reading and dictation independently.
+[![Latest release](https://img.shields.io/github/v/release/dansasser/gorombo-desktop-assist?style=flat-square&label=latest&color=0969da)](https://github.com/dansasser/gorombo-desktop-assist/releases/latest)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square)](#download-and-install)
+[![License – Free for personal use](https://img.shields.io/badge/license-free%20for%20personal%20use-18794e?style=flat-square)](LICENSE)
+[![Total downloads](https://img.shields.io/github/downloads/dansasser/gorombo-desktop-assist/total?style=flat-square&color=0969da)](https://github.com/dansasser/gorombo-desktop-assist/releases)
+[![Gorombo](https://img.shields.io/badge/Gorombo-4338ca?style=flat-square)](https://gorombo.com)
 
-**[Download the Windows x64 installer](https://github.com/dansasser/screen-reader/releases/download/v0.6.1/ScreenReader-0.6.1-windows-x64.Setup.exe)**  ·  [Portable ZIP](https://github.com/dansasser/screen-reader/releases/download/v0.6.1/ScreenReader-0.6.1-windows-x64.zip)  ·  [Checksums and release notes](https://github.com/dansasser/screen-reader/releases/tag/v0.6.1)
+**Screen reading and dictation for Windows. Bring your own AI.**
 
-Screen Reader reads selected text in applications that expose it to Windows UI Automation. For full desktop navigation, use a screen reader such as Windows Narrator. For speech in this app, **bring your own compatible speech service**. The app includes no model, provider account, API key or bundled voice.
+All you need is a compatible speech service. Enter its address, model and API key if needed. For reading, choose a voice too. Use either feature on its own or connect different services for each.
 
-## What changed in 0.6.1
+[Download Setup for Windows x64](https://github.com/dansasser/gorombo-desktop-assist/releases/download/v0.7.0/GoromboDesktopAssist-0.7.0-windows-x64.Setup.exe) · [Portable ZIP](https://github.com/dansasser/gorombo-desktop-assist/releases/download/v0.7.0/GoromboDesktopAssist-0.7.0-windows-x64.zip) · [Release notes](CHANGELOG.md)
 
-Setup and **Check for Updates** now recognize this release as newer than every 0.6.0 test build. If you used an early build, upgrade to get the published fixes for stray words during silence and dictation in the Orca chat box. Your settings and saved keys stay in place. If you already use the public 0.6.0 release, the features are unchanged.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="doc/screenshots/main-dark.png">
+    <img src="doc/screenshots/main-light.png" alt="Gorombo Desktop Assist player showing the reading shortcut and how to connect a speech service" width="596">
+  </picture>
+</p>
 
-## Install
+## Features
 
-Use a 64-bit Windows PC with Windows PowerShell, an audio output device and access to your speech service. Pick one download from the release assets.
+- **Read a selection aloud.** Select text in an app and press **Ctrl+Alt+R**. Pause, resume or stop from the player.
+- **Dictate into a text field.** Press **Ctrl+Alt+D** and speak. Insert phrases as you go or review and edit the transcript first.
+- **Choose how you work.** Change shortcuts, hold a key to talk or run a speech server on your PC. The app follows Windows color and contrast settings.
 
-| Download | How to use it |
+Reading and dictation are the first two features. More desktop tools are planned. Reading works in apps that expose selected text to Windows UI Automation. For full desktop navigation, use Windows Narrator or another screen reader.
+
+## Screenshots
+
+| Connect a voice | Set up dictation |
 | --- | --- |
-| `ScreenReader-0.6.1-windows-x64.Setup.exe` | Run Setup for your Windows account. Open **Screen Reader** from Start. |
-| `ScreenReader-0.6.1-windows-x64.zip` | Extract all files to a local folder. Run `screen-reader.exe` there. Use `Install.cmd` only if you want a Start shortcut and an installed copy. |
+| ![Voice service settings](doc/screenshots/voice-light.png) | ![Dictation service and shortcut settings](doc/screenshots/dictation-light.png) |
+| **Review before typing** | **Check for updates** |
+| ![Editable transcript in dark mode](doc/screenshots/review-dark.png) | ![Update sources in dark mode](doc/screenshots/updates-dark.png) |
 
-The Windows executables are unsigned. Check the release page and compare the SHA-256 digest of your download with the matching `.sha256` file. In PowerShell, open the folder that contains your download and run the command for your file.
+[See all five windows in light and dark mode](doc/screenshots/)
 
-```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\ScreenReader-0.6.1-windows-x64.Setup.exe
-Get-FileHash -Algorithm SHA256 -LiteralPath .\ScreenReader-0.6.1-windows-x64.zip
-```
+## What you need
 
-GitHub’s automatic source archives contain this documentation. Use the named release assets above for the application.
+Choose a service that supports text to speech for reading or speech to text for dictation. No account, model, API key or usage credits come with the app. Your provider may charge for requests.
 
-## Connect a voice
+## Download and install
 
-1. Open **Settings → Voice settings**. Choose the engine that matches your service.
-2. Enter your provider’s base URL through `/v1`, model ID, voice or style ID and API key. Save the settings.
-3. Choose **Test Voice**. The reader sends “Read this one.” to your service. A successful test enables reading. Verify that you hear the expected voice.
-4. Highlight one continuous passage in another app and press **Ctrl+Alt+R**. If the player shows a different shortcut, use the one it displays.
+1. Choose [Setup or the portable ZIP](https://github.com/dansasser/gorombo-desktop-assist/releases/tag/v0.7.0). The Windows executables are unsigned. Compare your download’s SHA-256 with the matching `.sha256` file. In PowerShell, run `Get-FileHash .\GoromboDesktopAssist-0.7.0-windows-x64.Setup.exe` or substitute the ZIP filename.
+2. Run Setup for your account and open **Gorombo Desktop Assist** from Start. For portable use, extract the entire ZIP and run `GoromboDesktopAssist.exe`.
+3. Right-click the blue waveform in the notification area and choose **Show player** to reopen the window. **Close** hides it. **Exit** quits the app.
 
-For example, if you already have OpenAI API access, choose **OpenAI-compatible · PCM** and use `https://api.openai.com/v1`, `gpt-4o-mini-tts` and `alloy` with your own key. See the [provider’s speech guide](https://developers.openai.com/api/docs/guides/text-to-speech). Service usage may cost money.
+## Set up reading
 
-See [Voice configuration](doc/voice-configuration.md) for local servers, streaming requirements, key storage and connection errors.
+1. In **Settings → Voice settings**, choose **OpenAI-compatible · PCM** for the examples below.
+2. Enter the base URL, model, voice and key. Choose **Save**, then **Test Voice**. The test sends “Read this one.” Listen for the voice you chose.
+3. Select one passage in another app and press **Ctrl+Alt+R**. Press it again to stop.
 
-## Dictate into a text field
+## Set up dictation
 
-1. Open **Settings → Dictation**. Enter the transcription server URL through `/v1`, model, and optional API key and language. Choose **Test engine** to send one second of silence. After the test passes, choose **Save**.
-2. Put the cursor where you want the text. Press **Ctrl+Alt+D**, release the keys and wait for the start tone. Speak naturally. Pause briefly after each phrase. You can keep talking while the earlier phrases arrive.
-3. Press **Ctrl+Alt+D** again to stop the microphone. Wait for the last phrase before moving the cursor. Completed phrases appear in order without revisions.
+1. Open **Settings → Dictation**. Enter the server URL, model and key if needed. Leave **Language** blank for the server default or enter a supported code such as `en`.
+2. Choose **Test engine** to send one second of generated silence. After the test passes, choose **Save**.
+3. Click in an editable field. Press **Ctrl+Alt+D**, release the keys and wait for the tone. Pause briefly between phrases. Press the shortcut again to stop. Keep the field focused until the last words arrive.
+4. To check your words before they go into the field, enable **Review before typing**. To record only while holding the shortcut, enable **Hold to talk**.
 
-Change the shortcut in **Settings → Dictation**. With **Hold to talk**, hold the shortcut while speaking and release it to finish. Typing waits for held modifiers to clear. With **Review before typing**, stop speaking and end the recording to open an editable transcript. Choose **✓ Type** or press **Enter** to return to the original field and type. Use **Shift+Enter** for a new line or **Escape** to discard.
+## Provider examples
 
-For a browser or desktop chat editor, click inside the message box so the caret appears. Keep that field focused until typing finishes. Choose **Review before typing** to check a message before it goes into the editor.
+Enter the base address through `/v1`. The app adds the audio route. These settings follow the linked provider documentation. Use the built-in tests to check your service.
 
-If you hear **No text field**, dictation stopped typing and copied the remaining text to the clipboard. Check the destination before pasting. An administrator window requires Screen Reader to run as administrator too. See the [dictation setup and privacy guide](doc/voice-configuration.md#dictation).
+| Service | Base URL or server URL | Model | Voice | API key |
+| --- | --- | --- | --- | --- |
+| [OpenAI reading](https://developers.openai.com/api/docs/guides/text-to-speech) | `https://api.openai.com/v1` | `gpt-4o-mini-tts` | `alloy` | OpenAI API key |
+| [OpenAI dictation](https://developers.openai.com/api/docs/guides/speech-to-text) | `https://api.openai.com/v1` | `gpt-4o-mini-transcribe` or `whisper-1` | — | OpenAI API key |
+| [Groq Whisper dictation](https://console.groq.com/docs/speech-to-text) | `https://api.groq.com/openai/v1` | `whisper-large-v3-turbo` or `whisper-large-v3` | — | Groq API key |
+| [Speaches dictation](https://github.com/speaches-ai/speaches/blob/master/docs/usage/speech-to-text.md) | `http://127.0.0.1:8000/v1` | `Systran/faster-distil-whisper-small.en` | — | Blank if keyless |
+| [Kokoro-FastAPI reading](https://github.com/remsky/Kokoro-FastAPI) | `http://127.0.0.1:8880/v1` | `kokoro` | `af_heart` | Blank if keyless |
 
-## Read and control playback
+OpenAI lists the examples above as deprecated. Its guides give shutdown dates of January 6, 2027 for the speech model and February 26, 2027 for the transcription models. Check availability before choosing them.
 
-| Action | Control |
+The local examples assume you already run those servers on this PC and have the models installed. Speaches exposes faster-whisper through an OpenAI-compatible API. Reading requests raw 24 kHz mono 16-bit PCM. Dictation sends a WAV file and expects JSON with a `text` field. Use HTTPS for remote servers and supply a key for remote reading. See [connection details and troubleshooting](doc/voice-configuration.md).
+
+## Shortcuts
+
+| Action | Default |
 | --- | --- |
-| Start reading or stop | Press the shortcut shown on the player. |
-| Pause or continue | Choose **Pause** or **Resume** on the player. |
-| Reopen the player | Right-click the blue speaker in the notification area and choose **Show player**. |
-| Change a shortcut | In **Settings**, pick Ctrl+Alt or Ctrl+Shift and a letter. Avoid combinations you already use. |
-| Shorten each request | Choose **Settings → Part limit**. Try 160 or 240 if the service rejects long requests. The default is 400 UTF-16 units. |
-| Disable speech | Choose **Settings → Turn voice off**. Open Voice settings, save and test to re-enable. |
-| Exit | Use **Exit** on the tray menu. |
+| Read a selection or stop | **Ctrl+Alt+R** |
+| Start or stop dictating | **Ctrl+Alt+D** |
+| Type the reviewed transcript | **Enter** |
+| Add a line in review | **Shift+Enter** |
+| Discard the transcript | **Escape** |
 
-The reader splits long selections into parts and prepares the next part during playback. Pausing holds audio playback. Stopping cancels work in progress. Requests already received by your provider may still be processed.
+Use **Settings** to change the reading shortcut and **Settings → Dictation** to change the dictation shortcut. Choose different combinations for each.
 
-## Privacy and limitations
+## Privacy
 
-- The reader starts with speech off. Use a provider you trust. It receives test phrases and text submitted for reading. Check the provider’s data handling before reading sensitive material.
-- Reading leaves your clipboard alone. It declines protected fields, multiple selections, missing password information, and apps that cannot expose the selection safely. The maximum selection is 32,768 UTF-16 units.
-- Dictation captures microphone audio only while listening. It keeps audio in memory and sends each phrase to your tested server. Review happens after transcription. Clipboard fallback replaces the current clipboard and may appear in Windows clipboard history or sync. Avoid dictating sensitive information.
-- A shortcut conflict, a service error or an unsupported selection is reported in the player. If selection fails, try a short paragraph in a different text editor. If the player shows **Shortcut in use**, select another binding.
-- Both packages use the same per-user preferences. Portable mode still saves settings on the PC. The app does not save selected text or generated audio to those files.
+Your reading provider receives the voice sample and text you submit. Your dictation provider receives audio while you dictate, including when review is on. Review takes place after transcription. Check your provider’s retention policy before sending sensitive information.
 
-## Update
+Reading leaves the clipboard alone. If dictation loses the target field, untyped text may replace the clipboard and enter clipboard history. Both editions share per-user settings. Windows encrypts saved keys for your account. Service addresses and model names remain readable.
 
-Run a newer official Setup over the installed copy. Finish or stop playback first. The installer keeps your shortcut and preferences. When upgrading from a build earlier than 0.5.0, configure and test your voice once.
+## Updates
 
-**Check for Updates** checks a local folder. Download the new Setup and `ScreenReader-windows-x64.json` from the same [release](https://github.com/dansasser/screen-reader/releases). Save both in one folder without renaming them. Choose **Settings → Check for Updates → Choose folder**, then **Update** and **Yes**. The app checks the signed release metadata and the installer digest. It does not poll GitHub. For portable use, exit and extract the new ZIP into a separate folder.
+Run the newer Setup over your installed copy. It keeps your settings, shortcuts and saved keys. In 0.7.0, **Settings → Check for Updates → GitHub** checks the latest signed release index. **Folder** checks downloaded files. Choose **Update** and confirm in Setup. For portable use, exit and extract a fresh ZIP.
 
-## Recovery, removal and intentional rollback
-
-If setup is interrupted, rerun the same trusted Setup to recover. If the reader is busy, exit it and retry. Exit before running `Uninstall.cmd` from `%LOCALAPPDATA%\Programs\Screen Reader`. For a portable copy, remove the extracted folder after exit. To downgrade, uninstall first, then run an earlier trusted Setup.
-
-Removing the app leaves preferences and local update files in `%LOCALAPPDATA%\ScreenReader`. Delete `voice.json` there to remove the saved voice and encrypted key. Delete `settings.json` to reset the reading shortcut and playback preferences. Delete `dictation.json` to remove dictation settings and the encrypted transcription key.
+Coming from Screen Reader 0.5 or 0.6? Run the new Setup directly. The old update dialog checks local folders only. To use it, download `ScreenReader-windows-x64.json` and `ScreenReader-0.7.0-windows-x64.Setup.exe` together from the [release](https://github.com/dansasser/gorombo-desktop-assist/releases/tag/v0.7.0), then choose their folder.
 
 ## Support
 
-[Report a problem](https://github.com/dansasser/screen-reader/issues) with the version, Windows version, engine type and the player’s error message. Leave out credentials, configuration files, private URLs and selected text.
+[Report an issue](https://github.com/dansasser/gorombo-desktop-assist/issues) with your app version, Windows version and the message you saw. Leave out keys, private addresses, personal text, audio and settings files. [About Dan Sasser and Gorombo](AUTHORS.md)
 
-Created by **Dan Sasser**. Third-party notices are included in `QuickStart.txt`.
+## License
+
+Copyright © 2026 Gorombo. Free for personal, non-commercial use. No redistribution, resale or reverse engineering. See the [license](LICENSE).

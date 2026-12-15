@@ -4,7 +4,7 @@ Reading and [dictation](#dictation) use separate services, tests and keys. Eithe
 
 Open **Settings → Voice settings** while playback is stopped. Select the protocol your speech server actually implements. The reader streams audio as it arrives. Your provider controls how quickly it can generate speech.
 
-![Voice settings with an engine selector and empty fields for the service URL, model, voice and API key](voice-settings.png)
+![Voice settings with an engine selector and empty fields for the service URL, model, voice and API key](screenshots/voice-light.png)
 
 ## What to enter
 
@@ -18,7 +18,7 @@ Open **Settings → Voice settings** while playback is stopped. Select the proto
 
 Use HTTPS for remote services. Keep passwords, tokens, queries and fragments out of the URL. The reader connects directly and refuses redirects. It does not install or start a speech server.
 
-For a server on your own PC, enter its loopback IP, port and API prefix, for example `http://127.0.0.1:8080/v1`. If your local server accepts requests without a key, select **Use no key** and leave the key box empty. Plain HTTP and requests without a key are restricted to loopback IPs. For a server on another computer, use HTTPS and a key.
+For a server on your own PC, enter its loopback IP, port and API prefix, for example `http://127.0.0.1:8080/v1`. If your local server accepts requests without a key, leave the key box empty and select **Remove saved key** if switching from an authenticated service. For reading, plain HTTP and requests without a key are restricted to loopback IPs. For a server on another computer, use HTTPS and a key.
 
 Choose **Save**, then **Test Voice**. A successful test enables the shortcut for this configuration. The sample is “Read this one.” You can hear it before you choose any personal text. To switch services, repeat these steps. The reader uses one active provider at a time.
 
@@ -59,13 +59,13 @@ The app posts multipart form data to `/v1/audio/transcriptions` with a `file` co
 
 Wait for the start tone. A short pause of about 420 milliseconds ends a phrase. Keep individual phrases under a minute. You can speak while earlier requests finish. The stop tone ends recording. The last requests may still be processing. Windows speech announces status and errors. If the microphone is unavailable, check the default input device and microphone access for desktop apps.
 
-Screen Reader skips silence and very quiet background noise. If a weak signal produces only punctuation or a common transcription error such as "thanks for watching," the reader discards that reply. Speak at a normal level. If words are missing, check the input level in Windows Sound settings.
+Gorombo Desktop Assist skips silence and very quiet background noise. If a weak signal produces only punctuation or a common transcription error such as "thanks for watching," the reader discards that reply. Speak at a normal level. If words are missing, check the input level in Windows Sound settings.
 
 Rich text fields in browsers and Electron apps can work when Windows exposes the focused editor as writable. Click in the editing area first. Selecting text on a page or focusing a list does not make it editable.
 
 Ordinarily each completed phrase is typed once, in speaking order. Review mode lets you edit the whole result first. Use **Shift+Enter** for a line break. **Enter** or **✓ Type** restores the original field and types the edited text. **Escape** discards it. The app checks Windows UI Automation before each insertion and sends Unicode keystrokes. A changed field, protected control or missing writable target stops insertion. **No text field** means you should check for the untyped text on the clipboard. The clipboard can be unavailable if another app has it open.
 
-Windows prevents a regular reader from typing in an elevated window. Use a regular destination if possible. To dictate into an elevated app, exit Screen Reader and deliberately start it with **Run as administrator**. Return to a normal launch afterwards.
+Windows prevents a regular reader from typing in an elevated window. Use a regular destination if possible. To dictate into an elevated app, exit Gorombo Desktop Assist and deliberately start it with **Run as administrator**. Return to a normal launch afterwards.
 
 The microphone runs only during dictation. Audio stays in memory until sent or discarded. The app does not log audio, transcripts or keys. Review and cancellation cannot recall material the provider already received. Check its privacy and billing terms. Clipboard fallback replaces existing contents and can be retained by clipboard history or sync.
 
