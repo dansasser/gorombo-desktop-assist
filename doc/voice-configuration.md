@@ -34,7 +34,7 @@ The reader sends a JSON POST to `{base_url}/audio/speech` with `model`, `voice`,
 
 Use this engine only for servers implementing the following contract.
 
-1. **Test Voice** calls `GET {base_url}/audio/styles?model={model}`. Return a catalog such as `{"data":[{"model":"example","id":"narrator","available":true,"revision":"r1"}]}`.
+1. **Test Voice** calls `GET {base_url}/audio/styles?model={model}`. Return a catalog such as `{"data":[{"model":"example","id":"default","available":true,"revision":"r1"}]}`.
 2. The reader posts to `{base_url}/audio/speech/stream` with `model`, `style`, `input`, `response_format: "pcm"` and `stream_format: "sse"`.
 3. Return `text/event-stream` with matching `X-Speech-Style` and `X-Speech-Style-Revision` headers. Each `speech.audio.delta` event contains a base64 `audio` value. Finish with a `speech.audio.done` event and `data: [DONE]`. Separate events with a blank line.
 
@@ -63,7 +63,7 @@ Gorombo Desktop Assist skips silence and very quiet background noise. If a weak 
 
 Rich text fields in browsers and Electron apps can work when Windows exposes the focused editor as writable. Click in the editing area first. Selecting text on a page or focusing a list does not make it editable.
 
-Ordinarily each completed phrase is typed once, in speaking order. Review mode lets you edit the whole result first. Use **Shift+Enter** for a line break. **Enter** or **✓ Type** restores the original field and types the edited text. **Escape** discards it. The app checks Windows UI Automation before each insertion and sends Unicode keystrokes. A changed field, protected control or missing writable target stops insertion. **No text field** means you should check for the untyped text on the clipboard. The clipboard can be unavailable if another app has it open.
+Ordinarily each completed phrase is typed once, in speaking order. Review mode lets you edit the whole result first. Use **Shift+Enter** for a line break. **Enter** or **Type** restores the original field and types the edited text. **Escape** discards it. The app checks Windows UI Automation before each insertion and sends Unicode keystrokes. A changed field, protected control or missing writable target stops insertion. **No text field** means you should check for the untyped text on the clipboard. The clipboard can be unavailable if another app has it open.
 
 Windows prevents a regular reader from typing in an elevated window. Use a regular destination if possible. To dictate into an elevated app, exit Gorombo Desktop Assist and deliberately start it with **Run as administrator**. Return to a normal launch afterwards.
 
@@ -84,7 +84,7 @@ For manual configuration, here is a keyless example for a local service. Replace
   "engine": "openai-pcm",
   "base_url": "http://127.0.0.1:8080/v1",
   "model": "example",
-  "voice": "narrator"
+  "voice": "default"
 }
 ```
 
